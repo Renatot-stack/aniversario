@@ -1,0 +1,510 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --escala: 5;
+
+  /* frame original */
+  --frame-w: 32;
+  --frame-h: 40;
+
+  /* quantidade de frames */
+  --frames-total: 8;
+  --frames-acesa: 4;
+
+  /* derivados */
+  --w: calc(var(--frame-w) * var(--escala) * 1px);
+  --h: calc(var(--frame-h) * var(--escala) * 1px);
+
+  --sheet-w: calc(var(--frame-w) * var(--frames-total) * var(--escala) * 1px);
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+header,
+footer {
+  color: white;
+  padding: 10px;
+  min-height: 10vh;
+  background-color: #ac3232;
+}
+
+footer {
+  border-top: 10px solid #d95763;
+}
+
+header {
+  border-bottom: 10px solid #d95763;
+}
+
+body {
+  background-color: #414141;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  min-height: 80vh;
+}
+
+.flex {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: calc(60px / 5 * var(--escala));
+  max-width: 100vw;
+  margin: 0 auto;
+}
+.palavra {
+  display: flex;
+}
+
+.vela {
+  width: var(--w);
+  height: var(--h);
+  margin-right: calc(var(--w) * -0.67);
+
+  background-size: var(--sheet-w) var(--h);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+
+  position: relative;
+}
+
+.acesa {
+  animation: animar 0.4s steps(4) infinite;
+}
+
+.chama {
+  position: absolute;
+  z-index: 10;
+
+  bottom: calc(var(--altura-topo) * var(--escala) * 1px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: calc(8px * var(--escala));
+  height: calc(12px * var(--escala));
+
+  border-radius: 50%;
+  cursor: pointer;
+
+  background: radial-gradient(circle,
+      rgba(255, 230, 120, 1) 0%,
+      rgba(255, 180, 50, 0.9) 40%,
+      rgba(255, 120, 0, 0.6) 70%,
+      rgba(255, 80, 0, 0.2) 100%);
+
+  filter: blur(calc(1px * var(--escala)));
+
+  box-shadow:
+    0 0 calc(6px * var(--escala)) rgba(255, 180, 50, 0.8),
+    0 0 calc(12px * var(--escala)) rgba(255, 140, 0, 0.6),
+    0 0 calc(20px * var(--escala)) rgba(255, 100, 0, 0.4);
+
+  animation: chama 0.3s infinite alternate;
+}
+
+.chama-v {
+  position: absolute;
+  z-index: 10;
+
+  bottom: calc(var(--altura-topo) * var(--escala) * 0.8px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: calc(8px * var(--escala) * 1.5);
+  height: calc(12px * var(--escala) * 1.5);
+
+  border-radius: 50%;
+  cursor: pointer;
+
+  background: radial-gradient(circle,
+      rgba(255, 230, 120, 1) 0%,
+      rgba(255, 180, 50, 0.9) 40%,
+      rgba(255, 120, 0, 0.6) 70%,
+      rgba(255, 80, 0, 0.2) 100%);
+
+  filter: blur(calc(1px * var(--escala)));
+
+  box-shadow:
+    0 0 calc(6px * var(--escala)) rgba(255, 180, 50, 0.8),
+    0 0 calc(12px * var(--escala)) rgba(255, 140, 0, 0.6),
+    0 0 calc(20px * var(--escala)) rgba(255, 100, 0, 0.4);
+
+  animation: chama-v 0.3s infinite alternate;
+}
+
+.apagando {
+  animation: apagarVela 0.7s steps(3, end) forwards;
+}
+
+.apagando::after {
+  animation: apagarChama 0.7s forwards;
+}
+
+.animar-apagar-chama {
+  animation: apagarChama 0.7s forwards;
+}
+
+.vela-F {
+  --altura-topo: 24;
+  background-image: url('../LibreSprite/Letras%201604/Final/F-acesa.png');
+}
+
+.vela-e {
+  --altura-topo: 12;
+  background-image: url('../LibreSprite/Letras%201604/Final/e-acesa.png');
+  margin-left: calc(16px / 5 * var(--escala));
+}
+
+.vela-l {
+  --altura-topo: 16;
+  background-image: url('../LibreSprite/Letras%201604/Final/l-acesa.png');
+}
+
+.vela-i {
+  --altura-topo: 9;
+  background-image: url('../LibreSprite/Letras%201604/Final/i-acesa.png');
+}
+
+.vela-z {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/z-acesa.png');
+}
+
+.vela-a {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/a-acesa.png');
+}
+
+.vela-n {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/n-acesa.png');
+  margin-left: calc(4px * var(--escala));
+}
+
+.vela-v {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/v-acesa.png');
+}
+
+.vela-s {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/s-acesa.png');
+  margin-left: calc(16px / 5 * var(--escala));
+}
+
+.vela-r {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/r-acesa.png');
+  margin-left: calc(18px / 5 * var(--escala));
+}
+
+/* feliz anvrsáo! */
+.vela-a-agudo {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/a-agudo-acesa.png');
+  margin-left: calc(16px / 5 * var(--escala));
+}
+
+.vela-o {
+  --altura-topo: 11;
+  background-image: url('../LibreSprite/Letras%201604/Final/o-acesa.png');
+}
+
+.vela-\! {
+  --altura-topo: 24;
+  background-image: url('../LibreSprite/Letras%201604/Final/!-acesa.png');
+}
+
+#v {
+  color: white;
+  opacity: 0;
+  text-align: center;
+}
+
+.opacidar {
+  animation: opacidar 5s ease-in-out forwards;
+}
+
+@keyframes chama {
+  from {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: translateX(-50%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes chama-v {
+  from {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+
+  to {
+    transform: translateX(-50%) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes animar {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position:
+      calc(-1 * var(--frame-w) * var(--frames-acesa) * var(--escala) * 1px) 0;
+  }
+}
+
+@keyframes opacidar {
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes apagarVela {
+  from {
+    background-position:
+      calc(-1 * var(--frame-w) * var(--frames-acesa) * var(--escala) * 1px) 0;
+  }
+
+  to {
+    background-position:
+      calc(-1 * var(--frame-w) * 7 * var(--escala) * 1px) 0;
+  }
+}
+
+@keyframes apagarChama {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.3);
+  }
+}
+
+/* dialog {
+  margin: auto;
+  background-color: #ac3232;
+  border: 3px solid #d95763;
+  color: white;
+  border-radius: 10px;
+  padding: 10px;
+} */
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+dialog {
+  margin: auto;
+  background-color: #ac3232;
+  border: 3px solid #d95763;
+  color: white;
+  border-radius: 10px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 5px 5px;
+}
+
+#x {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#x:hover {
+  color: pink;
+}
+
+#text {
+  padding: 20px;
+
+  max-height: 70vh;     /* limita altura do popup */
+  overflow-y: auto;     /* scroll vertical */
+
+  white-space: pre-wrap; /* mantém formatação + permite quebra */
+  word-break: break-word; /* evita estouro lateral */
+}
+.clarear {
+  animation: clarear 0.7s forwards;
+}
+
+.escurecer {
+  animation: escurecer 0.7s forwards;
+}
+
+@keyframes clarear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes escurecer {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+  animation: backdropFadeIn 0.7s forwards;
+}
+
+dialog.escurecer::backdrop {
+  animation: backdropFadeOut 0.7s forwards;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+@keyframes backdropFadeOut {
+  from {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+/* Css do video */
+.container-video {
+  background-color: white;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: auto 500px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  z-index: 1;
+  border-radius: 8px;
+}
+
+video {
+  width: 80%;
+  border-radius: 10px;
+  height: auto;
+}
+
+#lyrics {
+  text-align: left;
+}
+
+.dd {
+  background-color: white;
+  font-weight: bold;
+  border-radius: 3px;
+}
+
+mark {
+  background-color: rgb(255, 145, 0);
+  color: white;
+  font-weight: bold;
+  border-radius: 3px;
+}
+@media only screen and (orientation: landscape) and (max-width: 1300px) {
+  :root {
+    --escala: 2.7;
+  }
+}
+@media only screen and (orientation: portrait) and (max-width: 600px) {
+  :root {
+    --escala: 2;
+  }
+  .container-video {
+    grid-template-columns: 100%;
+    place-items: center;
+  }
+}
+@media only screen and (orientation: portrait) and (max-width: 360px) {
+  :root {
+    --escala: 2;
+  }
+  .container-video {
+    grid-template-columns: 100%;
+    place-items: center;
+  }
+}
+a {
+  color: white;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+ul li {
+  color: white;
+  font-size: 24px;
+}
+#n-desenhando {
+  height: 200px;
+  width: auto;
+  border-radius: 8px;
+}
+.container-girassol {
+  background-color: #d95763;
+  border-radius: 8px;
+}
+.container-girassol img {
+  image-rendering: pixelated;
+  height: 400px;
+  width: auto;
+}
